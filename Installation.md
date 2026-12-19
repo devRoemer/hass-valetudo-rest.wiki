@@ -7,12 +7,15 @@
 
 ## Install
 
-1. **Download the integration.** Add this repository to HACS, with this button:
+1. **Download the integration.** Search for **Valetudo (REST)** in the Home Assistant marketplace (or HACS), download
+   it and restart Home Assistant.
+
+   The search finds it once [hacs/default#16713](https://github.com/hacs/default/pull/16713) is merged. Until then,
+   add this repository first, with this button:
 
    [![Open this repository in your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=devRoemer&repository=hass-valetudo-rest&category=integration)
 
-   or by adding `https://github.com/devRoemer/hass-valetudo-rest` as a custom repository of type *Integration*. Download **Valetudo (REST)** and restart Home
-   Assistant.
+   or by adding `https://github.com/devRoemer/hass-valetudo-rest` as a custom repository of type *Integration*.
 
    Without HACS: copy `custom_components/valetudo_rest` into your `config/custom_components/` folder and restart.
 2. **Add the robot.** Robots in the same network are discovered (Valetudo announces itself via mDNS) and show up under
