@@ -23,7 +23,8 @@ Attributes: `status` and `status_flag` (Valetudo's raw values), `error` (while i
 |---|---|---|
 | Battery | battery state attribute | % |
 | Status | always | docked, idle, cleaning, returning, paused, error, manual control, moving |
-| Status flag, Error | always | diagnostic |
+| Status flag | always | diagnostic |
+| Error | always | diagnostic; translated: Valetudo's ~150 known error messages (all robot vendors), `none` when there is no error, `unknown` for a message newer than the integration. Attributes: `message` (Valetudo's English text), `vendor_error_code`, `severity_kind`, `severity_level`, `subsystem` |
 | Dock status | dock status attribute | idle, emptying, cleaning, drying, … |
 | Dock clean water tank, dirty water tank, dust bag, detergent | the dock has the component | ok, missing, empty, full, unknown |
 | Current clean time, Current clean area | `CurrentStatisticsCapability` | of the running or last cleanup |
@@ -47,7 +48,7 @@ Attributes: `status` and `status_flag` (Valetudo's raw values), `error` (while i
 | Entity | Needs | Values |
 |---|---|---|
 | Fan speed, Water usage, Operation mode | `FanSpeedControlCapability`, `WaterUsageControlCapability`, `OperationModeControlCapability` | the robot's presets, with Valetudo icons |
-| Room selection | `MapSegmentationCapability` | the robot's rooms ([room cleaning](Room-cleaning#room-select-and-button)) |
+| Room selection | `MapSegmentationCapability` | the robot's rooms ([room cleaning](Room-cleaning#room-select-and-button)); unavailable while the map has no rooms |
 | Carpet sensor mode | `CarpetSensorModeControlCapability` | off, avoid, lift, detach |
 | Clean route | `CleanRouteControlCapability` | normal, quick, intensive, deep |
 | Auto empty interval | `AutoEmptyDockAutoEmptyIntervalControlCapability` | off, infrequent, normal, frequent |
@@ -87,7 +88,7 @@ A switch is only created when the robot answers its capability with an on/off va
 | button | Test speaker | `SpeakerTestCapability` |
 | button | Empty dustbin | `AutoEmptyDockManualTriggerCapability` |
 | button | Clean mop, Dry mop | `MopDockCleanManualTriggerCapability`, `MopDockDryManualTriggerCapability` |
-| button | Clean selected room | `MapSegmentationCapability` |
+| button | Clean selected room | `MapSegmentationCapability`; unavailable while the map has no rooms |
 | button | Start mapping pass | `MappingPassCapability` |
 | button | Accept new map, Reject new map | `PendingMapChangeHandlingCapability` |
 | button | Reset map (**deletes the map**, disabled by default) | `MapResetCapability` |
