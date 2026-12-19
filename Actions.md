@@ -46,7 +46,7 @@ For everything without its own entity. The commands of Valetudo's MQTT integrati
 |---|---|
 | `segment_cleanup` | `segment_ids` (list), optional `iterations`, `customOrder` |
 | `zoned_cleanup` | `zones` (list of zones as in Valetudo's API), optional `iterations` |
-| `go_to` | `coordinates: {x: …, y: …}` |
+| `go_to` | `coordinates: {x: …, y: …}` (or `x` and `y` directly), map coordinates in cm |
 | any capability name, e.g. `AutoEmptyDockManualTriggerCapability` | the JSON body of a `PUT` to that capability |
 
 ```yaml
@@ -63,6 +63,30 @@ data:
           pC: {x: 2300, y: 2300}
           pD: {x: 2000, y: 2300}
 ```
+
+### Drive to a spot
+
+`go_to` sends the robot to a point on its map and leaves it there, e.g. in front of the couch when the dock is
+behind it and the water tank needs attaching. *Return to base* sends it back.
+
+```yaml
+action: vacuum.send_command
+target:
+  entity_id: vacuum.staubsauger
+data:
+  command: go_to
+  params:
+    coordinates: {x: 3275, y: 3637}
+```
+
+Coordinates are Valetudo's map coordinates in centimetres, y grows downwards. To find a point:
+
+- `valetudo_rest.extract_map_data` returns the map: `entities` holds `charger_location` and `robot_position`
+  (in cm), each room layer its `dimensions` (in map pixels: multiply by `pixelSize`, usually 5). Measure from the
+  dock to where you want the robot.
+- Try a point with *Go to* in Valetudo's map first (long press on the map).
+- Numbers given as text (e.g. from a template) are converted. Something that is no number is rejected before it
+  reaches the robot.
 
 The capability passthrough only accepts capabilities the robot has. Bodies are documented in the robot's API
 browser: `http://<robot-ip>/swagger/`.
