@@ -50,6 +50,44 @@ The *Room selection* select lists the robot's rooms; *Clean selected room* start
 anything, so a dashboard tap cannot start the robot by accident. Rooms with the same name show their ID:
 `Bad (3)`.
 
+## Several rooms from a dashboard
+
+The room select holds one room. To clean several rooms from a dashboard, the integration brings two tile card
+features for the *Room selection* entity:
+
+- **Valetudo room selection (multiple)** (`custom:valetudo-room-select`): a dropdown with a checkbox per room, plus
+  *All* and *None*.
+- **Valetudo clean selected rooms** (`custom:valetudo-room-clean`): a button that cleans the ticked rooms with
+  `valetudo_rest.clean_segments`. It is greyed out while no room is ticked.
+
+Add them to a tile card of the room select (*Edit card → Features → Add feature*), or in YAML:
+
+```yaml
+type: tile
+entity: select.staubsauger_room_selection
+name: Rooms
+hide_state: true
+features_position: bottom
+features:
+  - type: custom:valetudo-room-select
+  - type: custom:valetudo-room-clean
+```
+
+They look like Home Assistant's own select and button features. When the ticked rooms don't fit, the dropdown
+shortens them step by step: `Kitchen, Hall +2`, then `Kitchen +3`, then `4 rooms` (or `All rooms`); the full list
+is in the tooltip and in the open dropdown.
+
+Options, all optional: `label` (text instead of *Rooms* / *Start cleaning*), `show_label: true` (dropdown: show
+*Rooms* above the selection) and, for the button, `iterations` (default 1).
+
+The ticked rooms are stored in the browser, per room select, so every feature on the same entity shares them (also on
+other cards), and they survive a reload. They are not an entity: another browser or phone has its own selection, and
+automations use `valetudo_rest.clean_segments` or `vacuum.clean_area` directly. Rooms that disappear from the map drop
+out of the selection. The robot cleans them in its own order.
+
+The features speak English and German. They come with the integration: no extra resource to add, but reload the
+browser once after installing or updating.
+
 ## Zones and go-to
 
 Zone cleaning and driving to a point have no Home Assistant entity, because the coordinates depend on the map. Use
